@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLIME Company - Full Financial Cycle 2022</title>
+<link rel="preconnect" href="https://www.google.com/search?q=https://fonts.googleapis.com">
+<link rel="preconnect" href="https://www.google.com/search?q=https://fonts.gstatic.com" crossorigin>
+<link href="https://www.google.com/search?q=https://fonts.googleapis.com/css2%3Ffamily%3DCinzel:wght%40400%3B700%26family%3DCormorant%2BGaramond:ital,wght%400,400%3B0,600%3B0,700%3B1,400%26family%3DInter:wght%40300%3B400%3B600%3B800%26display%3Dswap" rel="stylesheet">
+<link rel="stylesheet" href="https://www.google.com/search?q=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* RESET & BASE */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        background-color: #2c3e50;
+        display: flex;
+        justify-content: center;
+        padding: 40px 0;
+        font-family: 'Inter', sans-serif;
+        color: #1a1a1a;
+    }
+
+    /* INFOGRAPHIC CONTAINER */
+    .infographic {
+        width: 1000px;
+        background-color: #fdfbf7; /* Cream/Paper Texture */
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        position: relative;
+        overflow: visible; /* Allow hover pop-outs */
+        border: 1px solid #dcdcdc;
+        padding-bottom: 60px;
+    }
+
+    /* DECORATIVE BORDER */
+    .infographic::before {
+        content: '';
+        position: absolute;
+        top: 15px; left: 15px; right: 15px; bottom: 15px;
+        border: 3px double #1e3a5f;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    /* TYPOGRAPHY */
+    h1, h2, h3 { font-family: 'Cinzel', serif; color: #1e3a5f; }
+    h4, h5 { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+    
+    .section-title {
+        text-align: center;
+        font-size: 36px;
+        margin: 60px 0 40px;
+        position: relative;
+        color: #1e3a5f;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        background: #fdfbf7;
+        display: inline-block;
+        padding: 0 30px;
+        z-index: 2;
+        font-weight: 700;
+    }
+    
+    .section-separator {
+        text-align: center;
+        position: relative;
+        margin: 40px 0;
+    }
+    
+    .section-separator::after {
+        content: '';
+        position: absolute;
+        top: 50%; left: 8%; right: 8%;
+        height: 2px;
+        background: #c5a059;
+        z-index: 1;
+    }
+
+    /* HEADER */
+    header {
+        background-color: #1e3a5f;
+        color: #fdfbf7;
+        padding: 90px 40px;
+        text-align: center;
+        border-bottom: 8px solid #c5a059;
+        position: relative;
+        z-index: 1;
+    }
+
+    header h1 { color: #c5a059; font-size: 72px; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+    header p { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-style: italic; letter-spacing: 1px; }
+
+    /* SECTIONS COMMON */
+    .section-content { padding: 0 70px; position: relative; z-index: 2; }
+
+    /* TABLES & GRIDS */
+    .balance-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        padding: 30px;
+        border-top: 5px solid #1e3a5f;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    .balance-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #ccc; font-size: 15px; }
+    .balance-row.total { border-bottom: none; border-top: 2px solid #1e3a5f; font-weight: 700; margin-top: 10px; padding-top: 15px; font-size: 16px; background-color: #f8f9fa; padding-left: 10px; padding-right: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+    /* =========================================
+       B) IMPROVED OPERATIONS GRID
+       ========================================= */
+    .ops-grid { 
+        display: grid; 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 25px; 
+    }
+    
+    .op-card {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 0;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy effect */
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+    }
+
+    /* HOVER EFFECTS - Requested Feature */
+    .op-card:hover {
+        transform: scale(1.1); /* Grow significantly */
+        z-index: 100; /* Pop to front */
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        border-color: #c5a059;
+    }
+
+    /* HEADER AREA */
+    .op-header {
+        background: #f4f6f8;
+        padding: 15px;
+        border-bottom: 2px solid #1e3a5f;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .op-card:hover .op-header {
+        background: #1e3a5f; /* Change color on hover */
+    }
+    
+    /* NUMBER BADGE (Main) */
+    .op-badge {
+        background: #1e3a5f;
+        color: #c5a059;
+        font-size: 24px; /* Much bigger */
+        font-weight: 800;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 2px solid #c5a059;
+        flex-shrink: 0;
+        transition: all 0.3s;
+    }
+
+    .op-card:hover .op-badge {
+        background: #fff;
+        color: #1e3a5f;
+    }
+
+    /* REFERENCE BADGE (Small) */
+    .ref-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        background-color: #1e3a5f;
+        color: #c5a059;
+        border-radius: 50%;
+        font-size: 9px;
+        font-weight: 700;
+        margin-left: 4px;
+        vertical-align: middle;
+        border: 1px solid #c5a059;
+        cursor: help;
+    }
+
+    /* TITLE */
+    .op-title { 
+        font-weight: 800; 
+        color: #2c3e50; 
+        font-size: 16px; /* Bigger title */
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: color 0.3s;
+    }
+
+    .op-card:hover .op-title {
+        color: #fff;
+    }
+
+    /* ACCOUNT TABLE */
+    .journal-container {
+        padding: 15px;
+    }
+
+    .journal-table { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-family: 'Inter', sans-serif; }
+    
+    .journal-table tr {
+        transition: background 0.2s;
+    }
+
+    .journal-table td { padding: 6px 8px; font-size: 13px; border-radius: 4px; }
+    
+    /* Clearer Debit/Credit Indicators */
+    .col-acc { width: 55%; font-weight: 600; color: #444; }
+    .col-dr { width: 20%; text-align: right; color: #27ae60; font-weight: 700; background: rgba(39, 174, 96, 0.05); }
+    .col-cr { width: 25%; text-align: right; color: #c0392b; font-weight: 700; background: rgba(192, 57, 43, 0.05); }
+    
+    .cr-indent { padding-left: 20px; font-style: italic; color: #666; font-weight: 400; }
+
+    .header-row td {
+        font-size: 10px;
+        text-transform: uppercase;
+        color: #888;
+        font-weight: 700;
+        padding-bottom: 2px;
+        background: transparent !important;
+    }
+
+    /* =========================================
+       C) INCOME STATEMENT
+       ========================================= */
+    .is-paper {
+        background: #fff;
+        padding: 50px;
+        border: 1px solid #ccc;
+        max-width: 750px;
+        margin: 0 auto;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .is-paper::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; bottom: 0; width: 6px;
+        background: #c5a059;
+    }
+    .is-row { display: flex; justify-content: space-between; padding: 10px 0; font-size: 16px; }
+    .is-sub-row { display: flex; justify-content: space-between; padding: 4px 0 4px 35px; font-size: 14px; color: #666; font-style: italic; }
+    .is-calc-line { border-top: 2px solid #333; margin-top: 5px; padding-top: 8px; font-weight: 800; background-color: #f9f9f9; }
+    .is-final { background-color: #1e3a5f; color: #fff; padding: 20px; font-size: 20px; font-weight: 800; margin-top: 25px; text-align: right; border-radius: 4px; }
+    .text-red { color: #c0392b; }
+
+    /* D) WORK SHEET */
+    .ws-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .ws-table th { background: #1e3a5f; color: #fff; padding: 15px 10px; text-align: right; font-weight: 600; letter-spacing: 0.5px; }
+    .ws-table th:first-child { text-align: left; padding-left: 15px; }
+    .ws-table td { padding: 10px; border-bottom: 1px solid #eee; text-align: right; vertical-align: middle;}
+    .ws-table td:first-child { text-align: left; font-weight: 700; color: #333; padding-left: 15px; }
+    .ws-table tr:nth-child(even) { background-color: #fafafa; }
+    .ws-total { font-weight: 800; background-color: #e2e8f0 !important; border-top: 3px solid #1e3a5f; color: #1e3a5f; }
+    .mov-col { background-color: #fcfcfc; color: #555; font-size: 13px; }
+    
+    /* E) CASH FLOW */
+    .cf-container { max-width: 750px; margin: 0 auto; }
+    .cf-header { background: #e0e0e0; color: #333; padding: 10px 20px; font-weight: 700; margin-top: 20px; font-size: 15px; letter-spacing: 1px; border-left: 5px solid #1e3a5f; }
+    .cf-item { display: flex; justify-content: space-between; padding: 8px 20px; border-bottom: 1px solid #eee; font-size: 15px; align-items: center; }
+    .cf-net { display: flex; justify-content: space-between; padding: 12px 20px; background: #fdfbf7; font-weight: 700; border-bottom: 2px solid #ccc; color: #1e3a5f; }
+
+    /* FOOTER */
+    footer {
+        background-color: #1e3a5f;
+        color: #fff;
+        padding: 50px;
+        text-align: center;
+        font-size: 14px;
+        letter-spacing: 2px;
+        margin-top: 80px;
+        border-top: 5px solid #c5a059;
+    }
+
+</style>
+
+
+</head>
+<body>
+
+<div class="infographic">
+
+<header>
+    <i class="fa-solid fa-scale-balanced" style="font-size: 60px; color: #c5a059; margin-bottom: 20px;"></i>
+    <h1>BLIME COMPANY</h1>
+    <p>Financial Cycle Analysis 2022</p>
+</header>
+
+<!-- SECTION A -->
+<div class="section-separator"><span class="section-title">A. Initial Balance (2021)</span></div>
+
+<div class="section-content">
+    <div class="grid-2">
+        <!-- Assets -->
+        <div class="balance-card">
+            <h3 style="color: #1e3a5f; border-bottom: 2px solid #c5a059; padding-bottom: 10px; margin-bottom: 20px;">ASSETS</h3>
+            <div class="balance-row"><span>Cash</span> <span>1,200</span></div>
+            <div class="balance-row"><span>Accounts Receivable</span> <span>1,800</span></div>
+            <div class="balance-row"><span>Inventories</span> <span>1,600</span></div>
+            <div class="balance-row"><span>PPE (Equipment & Land)</span> <span>7,200</span></div>
+            <div class="balance-row total"><span>TOTAL ASSETS</span> <span>11,800</span></div>
+        </div>
+        <!-- Liab + Equity -->
+        <div class="balance-card">
+            <h3 style="color: #1e3a5f; border-bottom: 2px solid #c5a059; padding-bottom: 10px; margin-bottom: 20px;">LIABILITIES & EQUITY</h3>
+            <div class="balance-row"><span>Accounts Payable</span> <span>1,250</span></div>
+            <div class="balance-row"><span>Tax Payable</span> <span>208</span></div>
+            <div class="balance-row"><span>Bank Loans</span> <span>2,100</span></div>
+            <div class="balance-row"><span>Capital</span> <span>7,650</span></div>
+            <div class="balance-row"><span>Retained Earnings</span> <span>592</span></div>
+            <div class="balance-row total"><span>TOTAL L & E</span> <span>11,800</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION B -->
+<div class="section-separator"><span class="section-title">B. Operations Detail</span></div>
+
+<div class="section-content">
+    <div class="ops-grid">
+        <!-- 1A -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">1A</div>
+                <div class="op-title">Collect AR 2021</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Cash</td><td class="col-dr">1,800</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Accounts Receivable</td><td class="col-dr">-</td><td class="col-cr">1,800</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 1B -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">1B</div>
+                <div class="op-title">Pay AP 2021</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Accounts Payable</td><td class="col-dr">1,250</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Cash</td><td class="col-dr">-</td><td class="col-cr">1,250</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 1C -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">1C</div>
+                <div class="op-title">Pay Tax 2021</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Tax Payable</td><td class="col-dr">208</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Cash</td><td class="col-dr">-</td><td class="col-cr">208</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">02</div>
+                <div class="op-title">Dividends Paid</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Retained Earnings</td><td class="col-dr">148</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Cash</td><td class="col-dr">-</td><td class="col-cr">148</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">03</div>
+                <div class="op-title">Capital Increase</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Cash</td><td class="col-dr">500</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Capital</td><td class="col-dr">-</td><td class="col-cr">500</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">04</div>
+                <div class="op-title">Buy Equipment</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Equipment</td><td class="col-dr">800</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Cash</td><td class="col-dr">-</td><td class="col-cr">800</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 5A -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">5A</div>
+                <div class="op-title">Repay Loan</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Loans</td><td class="col-dr">1,800</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Cash</td><td class="col-dr">-</td><td class="col-cr">1,800</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 5B -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">5B</div>
+                <div class="op-title">New Loan</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Cash</td><td class="col-dr">500</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Loans</td><td class="col-dr">-</td><td class="col-cr">500</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 5C -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">5C</div>
+                <div class="op-title">Interest Exp</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Interest Expense</td><td class="col-dr">200</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Cash</td><td class="col-dr">-</td><td class="col-cr">200</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">06</div>
+                <div class="op-title">Sale of Land</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Cash</td><td class="col-dr">1,025</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Land</td><td class="col-dr">-</td><td class="col-cr">1,025</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">07</div>
+                <div class="op-title">Sales 2022</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Cash</td><td class="col-dr">2,600</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc">Accts Receivable</td><td class="col-dr">3,000</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Sales Revenue</td><td class="col-dr">-</td><td class="col-cr">5,600</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 8A -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">8A</div>
+                <div class="op-title">Purchase RM</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Inventory (RM)</td><td class="col-dr">800</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Cash</td><td class="col-dr">-</td><td class="col-cr">500</td></tr>
+                    <tr><td class="col-acc cr-indent">Accts Payable</td><td class="col-dr">-</td><td class="col-cr">300</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 8B -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">8B</div>
+                <div class="op-title">Consume RM</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Material Expense</td><td class="col-dr">1,700</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Inventory</td><td class="col-dr">-</td><td class="col-cr">1,700</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">09</div>
+                <div class="op-title">Salaries Paid</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Personnel Exp</td><td class="col-dr">880</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Cash</td><td class="col-dr">-</td><td class="col-cr">880</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">10</div>
+                <div class="op-title">Depreciation</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Deprec. Exp</td><td class="col-dr">970</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Accum. Deprec.</td><td class="col-dr">-</td><td class="col-cr">970</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">11</div>
+                <div class="op-title">Lease Expense</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Lease Expense</td><td class="col-dr">600</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Cash</td><td class="col-dr">-</td><td class="col-cr">600</td></tr>
+                </table>
+            </div>
+        </div>
+
+         <!-- 12 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">12</div>
+                <div class="op-title">Litigation</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Litigation Exp</td><td class="col-dr">35</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Provision</td><td class="col-dr">-</td><td class="col-cr">35</td></tr>
+                </table>
+            </div>
+        </div>
+
+         <!-- 13 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">13</div>
+                <div class="op-title">Accrued Utilities</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Energy/Telecom</td><td class="col-dr">65</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Accrued Exp</td><td class="col-dr">-</td><td class="col-cr">65</td></tr>
+                </table>
+            </div>
+        </div>
+
+         <!-- 14 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">14</div>
+                <div class="op-title">Prepaid Conf</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Prepaid Exp</td><td class="col-dr">18</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Cash</td><td class="col-dr">-</td><td class="col-cr">18</td></tr>
+                </table>
+            </div>
+        </div>
+
+         <!-- 15 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">15</div>
+                <div class="op-title">Other Op Exp</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Other Op Exp</td><td class="col-dr">650</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Cash</td><td class="col-dr">-</td><td class="col-cr">650</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 16 -->
+        <div class="op-card">
+            <div class="op-header">
+                <div class="op-badge">16</div>
+                <div class="op-title">Income Tax</div>
+            </div>
+            <div class="journal-container">
+                <table class="journal-table">
+                    <tr class="header-row"><td>Account</td><td style="text-align:right">Debit</td><td style="text-align:right">Credit</td></tr>
+                    <tr><td class="col-acc">Inc. Tax Exp</td><td class="col-dr">130</td><td class="col-cr">-</td></tr>
+                    <tr><td class="col-acc cr-indent">Tax Payable</td><td class="col-dr">-</td><td class="col-cr">130</td></tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION C -->
+<div class="section-separator"><span class="section-title">C. Income Statement 2022</span></div>
+
+<div class="section-content">
+    <div class="is-paper">
+        <h3 style="text-align: center; margin-bottom: 20px; font-size: 18px;">P&L Detail</h3>
+        
+        <div class="is-row">
+            <strong>(+) Total Sales Revenue <span class="ref-badge">07</span></strong>
+            <strong>5,600</strong>
+        </div>
+        
+        <div class="is-row text-red">
+            <strong>(-) Cost of Goods Sold (Materials) <span class="ref-badge">8B</span></strong>
+            <strong>(1,700)</strong>
+        </div>
+        <div class="is-sub-row" style="color: #444; border-bottom: 1px dashed #ddd; padding-bottom: 5px; margin-bottom: 5px;">
+            Calc: Initial Inv (1,600) + Purchases <span class="ref-badge">8A</span> - Final Inv (700)
+        </div>
+        
+        <div class="is-row is-calc-line">
+            <span>(=) GROSS PROFIT</span>
+            <span>3,900</span>
+        </div>
+        
+        <br>
+
+        <div class="is-row text-red"><strong>(-) Operating Expenses</strong></div>
+        <div class="is-sub-row">Personnel Expenses <span class="ref-badge">09</span>: (880)</div>
+        <div class="is-sub-row">Depreciation Expense <span class="ref-badge">10</span>: (970)</div>
+        <div class="is-sub-row">Lease Expense <span class="ref-badge">11</span>: (600)</div>
+        <div class="is-sub-row">Other Operating Expenses <span class="ref-badge">15</span>: (650)</div>
+        <div class="is-sub-row">Litigation Expense <span class="ref-badge">12</span>: (35)</div>
+        <div class="is-sub-row">Energy & Telecom <span class="ref-badge">13</span>: (65)</div>
+        <div class="is-sub-row" style="font-weight: 700; border-top: 1px dashed #ccc;">Total Op Ex: (3,200)</div>
+
+        <div class="is-row is-calc-line">
+            <span>(=) EBIT (Operating Income)</span>
+            <span>700</span>
+        </div>
+        
+        <div class="is-row text-red">
+            <span>(-) Interest Expense <span class="ref-badge">5C</span></span>
+            <span>(200)</span>
+        </div>
+
+        <div class="is-row is-calc-line">
+            <span>(=) EBT (Income Before Tax)</span>
+            <span>500</span>
+        </div>
+        
+        <div class="is-row text-red">
+            <span>(-) Income Tax Expense (26%) <span class="ref-badge">16</span></span>
+            <span>(130)</span>
+        </div>
+        
+        <div class="is-final">
+            NET INCOME: 370
+        </div>
+    </div>
+</div>
+
+<!-- SECTION D -->
+<div class="section-separator"><span class="section-title">D. Balance Sheet Worksheet</span></div>
+
+<div class="section-content">
+    <div style="text-align: center; margin-bottom: 20px; font-style: italic; color: #666; font-size: 14px;">
+        *Balances calculated strictly from the operations provided.
+    </div>
+    <table class="ws-table">
+        <thead>
+            <tr>
+                <th>ACCOUNT</th>
+                <th>INITIAL</th>
+                <th class="mov-col">DEBITS</th>
+                <th class="mov-col">CREDITS</th>
+                <th>FINAL</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Cash</td>
+                <td>1,200</td>
+                <td class="mov-col">6,425 <span class="ref-badge">1A</span><span class="ref-badge">3</span><span class="ref-badge">5B</span><span class="ref-badge">6</span><span class="ref-badge">7</span></td>
+                <td class="mov-col">(7,054) <span class="ref-badge">1B</span><span class="ref-badge">1C</span><span class="ref-badge">2</span><span class="ref-badge">4</span><span class="ref-badge">5A</span><span class="ref-badge">5C</span><span class="ref-badge">8A</span><span class="ref-badge">9</span><span class="ref-badge">11</span><span class="ref-badge">14</span><span class="ref-badge">15</span></td>
+                <td>571</td>
+            </tr>
+            <tr>
+                <td>Accounts Receivable</td>
+                <td>1,800</td>
+                <td class="mov-col">3,000 <span class="ref-badge">07</span></td>
+                <td class="mov-col">(1,800) <span class="ref-badge">1A</span></td>
+                <td>3,000</td>
+            </tr>
+            <tr>
+                <td>Inventory</td>
+                <td>1,600</td>
+                <td class="mov-col">800 <span class="ref-badge">8A</span></td>
+                <td class="mov-col">(1,700) <span class="ref-badge">8B</span></td>
+                <td>700</td>
+            </tr>
+            <tr>
+                <td>Prepaid Expenses</td>
+                <td>0</td>
+                <td class="mov-col">18 <span class="ref-badge">14</span></td>
+                <td class="mov-col">-</td>
+                <td>18</td>
+            </tr>
+            <tr>
+                <td>PPE (Net of Deprec.)</td>
+                <td>7,200</td>
+                <td class="mov-col">800 <span class="ref-badge">04</span></td>
+                <td class="mov-col">(1,995) <span class="ref-badge">06</span><span class="ref-badge">10</span></td>
+                <td>6,005</td>
+            </tr>
+            <tr class="ws-total">
+                <td>TOTAL ASSETS</td>
+                <td>11,800</td>
+                <td class="mov-col"></td>
+                <td class="mov-col"></td>
+                <td>10,294</td>
+            </tr>
+            <!-- LIAB -->
+            <tr><td colspan="5" style="border:none; height:10px;"></td></tr>
+            <tr>
+                <td>Accounts Payable</td>
+                <td>1,250</td>
+                <td class="mov-col">1,250 <span class="ref-badge">1B</span></td>
+                <td class="mov-col">(300) <span class="ref-badge">8A</span></td>
+                <td>300</td>
+            </tr>
+            <tr>
+                <td>Taxes Payable</td>
+                <td>208</td>
+                <td class="mov-col">208 <span class="ref-badge">1C</span></td>
+                <td class="mov-col">(130) <span class="ref-badge">16</span></td>
+                <td>130</td>
+            </tr>
+            <tr>
+                <td>Bank Loans</td>
+                <td>2,100</td>
+                <td class="mov-col">1,800 <span class="ref-badge">5A</span></td>
+                <td class="mov-col">(500) <span class="ref-badge">5B</span></td>
+                <td>800</td>
+            </tr>
+            <tr>
+                <td>Provisions & Accrued</td>
+                <td>0</td>
+                <td class="mov-col">-</td>
+                <td class="mov-col">(100) <span class="ref-badge">12</span><span class="ref-badge">13</span></td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>Capital</td>
+                <td>7,650</td>
+                <td class="mov-col">-</td>
+                <td class="mov-col">(500) <span class="ref-badge">03</span></td>
+                <td>8,150</td>
+            </tr>
+            <tr>
+                <td>Retained Earnings</td>
+                <td>592</td>
+                <td class="mov-col">148 <span class="ref-badge">02</span></td>
+                <td class="mov-col">(370) <span style="font-size:10px;">(NI)</span></td>
+                <td>814</td>
+            </tr>
+            <tr class="ws-total">
+                <td>TOTAL L & E</td>
+                <td>11,800</td>
+                <td class="mov-col"></td>
+                <td class="mov-col"></td>
+                <td>10,294</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- SECTION E -->
+<div class="section-separator"><span class="section-title">E. Cash Flow Statement</span></div>
+
+<div class="section-content">
+    <div class="cf-container">
+        <div class="balance-card" style="padding: 20px;">
+            
+            <div class="cf-header">OPERATING CASH FLOWS</div>
+            
+            <div style="padding: 10px 20px; font-weight: 700; color: #555; font-size: 14px; background: #fafafa; border-bottom: 1px solid #eee;">Cash Inflows</div>
+            <div class="cf-item">
+                <span>(+) Cash collected from customers (Sales 2022) <span class="ref-badge">07</span></span>
+                <strong>2,600</strong>
+            </div>
+            <div class="cf-item">
+                <span>(+) Collection of AR (2021) <span class="ref-badge">1A</span></span>
+                <strong>1,800</strong>
+            </div>
+            <div class="cf-item" style="border-top: 1px dashed #ccc; background: #fffdf0;">
+                <strong>Total Operating Inflows</strong>
+                <strong>4,400</strong>
+            </div>
+
+            <div style="padding: 10px 20px; font-weight: 700; color: #555; font-size: 14px; background: #fafafa; border-bottom: 1px solid #eee; margin-top: 10px;">Cash Outflows</div>
+            <div class="cf-item text-red">
+                <span>(-) Payment to suppliers (AP 2021) <span class="ref-badge">1B</span></span>
+                <strong>(1,250)</strong>
+            </div>
+            <div class="cf-item text-red">
+                <span>(-) Cash paid for raw materials (2022) <span class="ref-badge">8A</span></span>
+                <strong>(500)</strong>
+            </div>
+            <div class="cf-item text-red">
+                <span>(-) Salaries and social charges <span class="ref-badge">09</span></span>
+                <strong>(880)</strong>
+            </div>
+            <div class="cf-item text-red">
+                <span>(-) Lease expense (building) <span class="ref-badge">11</span></span>
+                <strong>(600)</strong>
+            </div>
+            <div class="cf-item text-red">
+                <span>(-) Other operating expenses <span class="ref-badge">15</span></span>
+                <strong>(650)</strong>
+            </div>
+            <div class="cf-item text-red">
+                <span>(-) Interest paid <span class="ref-badge">5C</span></span>
+                <strong>(200)</strong>
+            </div>
+            <div class="cf-item text-red">
+                <span>(-) Tax paid (Tax payable 2021) <span class="ref-badge">1C</span></span>
+                <strong>(208)</strong>
+            </div>
+            <div class="cf-item text-red">
+                <span>(-) Prepaid conference (paid in 2022) <span class="ref-badge">14</span></span>
+                <strong>(18)</strong>
+            </div>
+            <div class="cf-item" style="border-top: 1px dashed #ccc; background: #fffdf0; color: #c0392b;">
+                <strong>Total Operating Outflows</strong>
+                <strong>(4,306)</strong>
+            </div>
+
+            <div class="cf-net">
+                <span>Net Operating Cash Flow</span>
+                <span>+94</span>
+            </div>
+
+            <div class="cf-header">INVESTING CASH FLOWS</div>
+            <div class="cf-item text-red">
+                <span>(-) Purchase of equipment <span class="ref-badge">04</span></span>
+                <strong>(800)</strong>
+            </div>
+            <div class="cf-item">
+                <span>(+) Sale of land (at book value) <span class="ref-badge">06</span></span>
+                <strong>+1,025</strong>
+            </div>
+            <div class="cf-net">
+                <span>Net Investing Cash Flow</span>
+                <span>+225</span>
+            </div>
+
+            <div class="cf-header">FINANCING CASH FLOWS</div>
+            <div class="cf-item">
+                <span>(+) Capital increase (cash) <span class="ref-badge">03</span></span>
+                <strong>+500</strong>
+            </div>
+            <div class="cf-item">
+                <span>(+) New loan collected <span class="ref-badge">5B</span></span>
+                <strong>+500</strong>
+            </div>
+            <div class="cf-item text-red">
+                <span>(-) Loan repayment <span class="ref-badge">5A</span></span>
+                <strong>(1,800)</strong>
+            </div>
+            <div class="cf-item text-red">
+                <span>(-) Dividends paid <span class="ref-badge">02</span></span>
+                <strong>(148)</strong>
+            </div>
+            <div class="cf-net">
+                <span>Net Financing Cash Flow</span>
+                <span class="text-red">(948)</span>
+            </div>
+
+            <div class="cf-header" style="background: #1e3a5f; color: #fff;">NET CHANGE IN CASH</div>
+            <div class="cf-item">
+                <span>Net Operating CF</span>
+                <strong>+94</strong>
+            </div>
+            <div class="cf-item">
+                <span>Net Investing CF</span>
+                <strong>+225</strong>
+            </div>
+            <div class="cf-item text-red">
+                <span>Net Financing CF</span>
+                <strong>(948)</strong>
+            </div>
+            
+            <div class="cf-item" style="border-top: 2px solid #333; margin-top: 10px; padding-top: 15px; font-size: 16px;">
+                <strong>Net Cash Flow 2022</strong>
+                <strong class="text-red">(629)</strong>
+            </div>
+            
+            <div class="cf-item" style="background: #fdfbf7; margin-top: 10px; border: 1px solid #ccc; padding: 15px;">
+                <div style="width: 100%;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 5px;">
+                        <span>Cash at opening (01/01/2022)</span>
+                        <span>1,200</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 10px; color: #c0392b;">
+                        <span>Net cash flow 2022</span>
+                        <span>(629)</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; border-top: 2px solid #1e3a5f; padding-top: 10px; font-weight: 800; font-size: 18px; color: #1e3a5f;">
+                        <span>✅ Cash at closing (31/12/2022)</span>
+                        <span>571</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer>
+    BLIME COMPANY © 2022 | CONFIDENTIAL FINANCIAL REPORT
+</footer>
+
+
+</div>
+
+</body>
+</html>
